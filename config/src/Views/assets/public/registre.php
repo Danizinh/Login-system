@@ -47,13 +47,13 @@
                     <div class="all-input">
                         <label></label>
                         <input type="password" id="password" minlength="6" maxlength="12"
-                            onKeyUp="verificaForcaSenha();" class="div-field" placeholder="Enter your password" />
+                            onKeyUp="forcedVerification();" class="div-field" placeholder="Enter your password" />
                         <span id="password-status"></span>
                     </div>
 
                     <div class="all-input">
                         <label for=""></label for="">
-                        <input type="password" name="password" id="confirmation_password" class="div-field"
+                        <input type="password" name="password" id="confirmation" class="div-field"
                             placeholder="Confirm your password" required>
                     </div>                    
                     <div class="terms-box">
