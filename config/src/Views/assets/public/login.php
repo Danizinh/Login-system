@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" type="text/css" href="../../view/assets/css/all.css">
+    <link rel="stylesheet" type="text/css" href="../css/all.css">
     <link rel="icon" href="./img/Cartoon-Lâmpada-PNG.png">
     <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@100&display=swap" rel="stylesheet">
     <meta name="description" content="Bem-vindos(a). Faça login para conferir as grandes novidade obtidas esse semestre.">
@@ -19,12 +19,40 @@
             <div class="div-left">
             </div>
             <div class="div-right">
-                <h2>
-                    Log in
-                </h2>
+        <div class="title-login">
+        <h2>
+                            Login
+        </h2>
+                </div>
                 <form action="../../controller/login.php" method="POST">
                     <input type="text" name="email" class="div-field" placeholder="email@email.com">
+                    <div class="div-paragraph">
+                        <a href="../api/forgot.php" class="_97w4">forget password?</a>
+                       
+                    </div>
                     <input type="password" name="password" class="div-field" placeholder="*********">
+                    <button type="submit" class="btn div-success" name="submit">Log in</button>
+
+                    <div class="divider-text">
+                        <span></span>
+                        <p>Or register with</p>
+                        <span></span>
+                        </div>
+
+                     <div class="sign-google-apple"> 
+                        <div>
+                            <button type="submit" class="btn div-succ" name="submit">
+                            <img src="../image/google.png" alt="Google" class="img-google">
+                            <span>Google</span>
+                            </button> </div>
+                             <div>
+                            <button type="submit" class="btn div-succ" name="submit">
+                            <img src="../image/apple.png" alt="Apple" class="img-google">
+                            <span>Apple</span>
+                            </button> </div>
+
+                     </div>
+
                     <?php
                     if (isset($_GET["erro"])) {
                         if ($_GET["erro"] == 1) {
@@ -39,13 +67,7 @@
                     }
 
                     ?>
-                    <button type="submit" class="btn div-success" name="submit">Log in</button>
-                    <div class="div-paragraph">
-                        <a href="../api/forgot.php" class="_97w4">Esqueceu a conta?</a>
-                        <a href="../public/login.php">
-                            <a href="../public/cadastro.php">Já tem cadastro??</a>
-                        </a>
-                    </div>
+                    
                 </form>
             </div>
         </div>

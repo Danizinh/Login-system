@@ -1,0 +1,281 @@
+::root {
+  --primary-color: #2ecc71;
+  --secondary-color: #1877f2;
+  --background-color: #f5f5f5;
+  --text-color: #000;
+  --success-color: #04aa6d;
+  --error-color: #ff0000;
+}
+
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: "Bitter", serif;
+}
+
+body {
+  height: 100vh;
+  width: 100%;
+}
+
+a {
+  text-decoration: none;
+}
+
+.div-container {
+  display: flex;
+    justify-content: center;
+    /* flex-direction: column; */
+    align-items: flex-end;
+    min-height: 81vh;
+}
+
+.div-container:after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  background: url("../image/misty_forest3.jpg") no-repeat center;
+  background-size: cover;
+  filter: blur(50px);
+  z-index: -1;
+}
+
+.div-contact-box {
+    
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0px 0px 19px 5px rgba(0, 0, 0, 0.19);
+    background-color: #fff;
+    box-shadow: 0px 0px 19px 5px rgba(0, 0, 0, 0.19);
+}
+
+.div-left {
+  background: url("../image/misty_forest3.jpg") no-repeat center;
+  background-size: cover;
+  height: 100%;
+}
+
+.div-right {
+  padding: 25px 40px;
+  
+}
+
+.div-D_logo {
+  padding: 5px;
+  height: 80px;
+  max-width: 55px;
+  max-height: 50px;
+  cursor: pointer;
+  filter: drop-shadow(2px 4px 8px #0a0a0b);
+}
+
+
+h2 {
+display: flex;
+margin-bottom: 10px;
+font-size: xx-large;    
+}
+h3{
+    display: flex;
+    font-size: 10px;
+}
+
+
+input {
+  color: #000;
+  font-weight: bold;
+}
+
+input::placeholder {
+  font-weight: bold;
+}
+
+.div-field {
+    width: 100%;
+    outline: none;
+    border: 2px solid rgba(0, 0, 0, 0);
+    padding: 0.5rem 1rem;
+    background-color: rgba(230, 230, 230, 0.6);
+    margin-bottom: 1em;
+    transition: 0.3s;
+}
+.field-name-last {
+   display: flex;
+    flex-direction: row;
+    margin-top: 10px;
+    gap: 11px;
+}
+
+
+.div-field:hover {
+  background-color: #ccc;
+}
+
+.div-field:focus {
+  background-color: #fff;
+  border: 2px solid rgba(30, 85, 250, 0.47);
+}
+
+button {
+  border: 2px solid black;
+  background-color: white;
+  color: black;
+  padding: 8px 55px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+
+.div-success {
+  border-color: #04aa6d;
+  color: #000;
+  transition: 0.3s;
+      margin-block: 10px;
+}
+
+.div-success:hover {
+  background-color: #04aa6d;
+  border: none;
+  color: white;
+}
+
+.div-paragraph a {
+      display: flex;
+    justify-content: flex-end;
+}
+
+.div-paragraph h2 {
+  color: #000;
+  font-size: 1rem;
+}
+
+label {
+  display: table-row;
+}
+
+.gender-container {
+  display: flex;
+  justify-content: space-around;
+  margin-left: 20px;
+}
+
+.gender-option {
+  margin-bottom: 10px;
+}
+
+.gender-option label {
+  display: inline-block;
+  margin-right: 10px;
+}
+
+.gender {
+  display: flex;
+}
+
+input[type="radio"] {
+  margin-right: 5px;
+}
+
+.field {
+  width: 50%;
+  float: left;
+  color: #c0c0c0;
+}
+
+.field input {
+  /* margin: 10px 1%;
+  padding: 8px 1%; */
+  width: 97%;
+}
+
+.field select {
+  margin: 10px 1%;
+  padding: 8px 1%;
+  width: 94%;
+  font-weight: bold;
+}
+
+.sign-google-apple{
+    display: flex;
+    /* align-items: center; */
+    flex-direction: row;
+    gap: 10px;
+}
+.title-subtitle{
+
+  padding-top: 20px; 
+  margin-top: 0;
+  margin-top: 0;
+}
+
+.title-login{
+display: flex;
+    justify-content: center;
+    padding-top: 20px;
+}
+.terms-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.terms-box input[type="checkbox"] {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  cursor: pointer;
+}
+
+.terms-box label {
+  cursor: pointer;
+}
+
+.terms-box a {
+  text-decoration: underline;
+}
+
+.divider-text {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  color: #9ca3af;
+  font-size: 0.85rem;
+}
+
+.divider-text span {
+  flex: 1;
+  height: 1px;
+  background-color:#9ca3af;
+}
+
+.divider-text p {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.img-google {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.btn.div-succ{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
