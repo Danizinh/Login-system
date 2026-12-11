@@ -10,7 +10,7 @@
     <meta name="description"
         content="Bem-vindos(a). Faça seu registration para conferir as grandes novidade obtidas esse semestre.">
     <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0">
-    <script src="../../view/assets/js/password.js" defer></script>
+    <script src="../js/pass.js" defer></script>
     <title>Create an Account</title>
 </head> 
 <body>
