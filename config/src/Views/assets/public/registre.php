@@ -11,7 +11,7 @@
         content="Bem-vindos(a). Faça seu registration para conferir as grandes novidade obtidas esse semestre.">
     <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0">
     <script src="../../view/assets/js/password.js" defer></script>
-    <title>Entre com a sua Conta</title>
+    <title>Create an Account</title>
 </head> 
 <body>
     <div class="div-container">
@@ -29,7 +29,7 @@
                 <form action="../../controller/cadastro.php" method="POST">
                     
                 <div class="field-name-last">
-                       <div class="field-name">
+                <div class="field-name">
                         <label for="name"></label>
                         <input type="text" name="name" class="div-field" required placeholder="Name">
                     </div>

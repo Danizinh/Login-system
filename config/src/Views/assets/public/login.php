@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -10,9 +9,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@100&display=swap" rel="stylesheet">
     <meta name="description" content="Bem-vindos(a). Faça login para conferir as grandes novidade obtidas esse semestre.">
     <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0">
-    <title>Entre com a sua Conta</title>
+    <title>Sign in to your accounts</title>
 </head>
-
 <body>
     <div class="div-container">
         <div class="div-contact-box">
@@ -21,7 +19,7 @@
             <div class="div-right">
         <div class="title-login">
         <h2>
-                            Login
+        Login
         </h2>
                 </div>
                 <form action="../../controller/login.php" method="POST">
@@ -50,7 +48,6 @@
                             <img src="../image/apple.png" alt="Apple" class="img-google">
                             <span>Apple</span>
                             </button> </div>
-
                      </div>
 
                     <?php
