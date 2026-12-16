@@ -97,6 +97,25 @@ class UsernameDAO
         $stmt->execute([':id' => $id]);
     }
 
+    /**
+     * Atualiza a data e hora do último login bem-sucedido do usuário.
+     */
+    public function updateLastLogin(int $id): void
+    {
+        if ($id <= 0) {
+            throw new InvalidArgumentException('ID de usuário inválido para atualização do último login.');
+        }
+
+        $sql = '
+            UPDATE users
+            SET last_login = CURRENT_TIMESTAMP
+            WHERE id = :id
+        ';
+
+        $stmt = $this->getPdo()->prepare($sql);
+        $stmt->execute([':id' => $id]);
+    }
+
     public function findByEmail(string $email): ?Username
     {
         $sql = '
