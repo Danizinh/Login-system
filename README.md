@@ -34,8 +34,7 @@ Originally built three years ago as an early prototype, this project underwent a
 │   ├── js/                 # Form validation & UI interactivity
 │   └── image/              # Static assets
 └── views/           # Login, registration, and password recovery templates
-
-
+```
 
 ## Getting Started
 
