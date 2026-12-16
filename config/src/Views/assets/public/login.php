@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../../../Services/csrf.php';
+
 startSecureSession();
 $csrfToken = getCsrfToken();
 ?>
@@ -7,74 +8,94 @@ $csrfToken = getCsrfToken();
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" type="text/css" href="../css/all.css">
+    <meta name="description" content="Sign in to your account securely.">
+    <link rel="stylesheet" href="../css/all.css">
     <link rel="icon" href="./img/Cartoon-Lâmpada-PNG.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@100&display=swap" rel="stylesheet">
-    <meta name="description" content="Bem-vindos(a). Faça login para conferir as grandes novidade obtidas esse semestre.">
-    <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0">
-    <title>Sign in to your accounts</title>
+    <title>Sign in to your account</title>
 </head>
 <body>
     <div class="div-container">
         <div class="div-contact-box">
-            <div class="div-left">
-            </div>
+            <div class="div-left"></div>
+
             <div class="div-right">
-        <div class="title-login">
-        <h2>
-        Login
-        </h2>
+                <div class="title-login">
+                    <h2>Login</h2>
                 </div>
+
                 <form action="../../../Controllers/login.php" method="POST">
-                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, "UTF-8") ?>">
-                    <input type="email" name="email" required autocomplete="email" class="div-field" placeholder="email@email.com">
+                    <input
+                        type="hidden"
+                        name="csrf_token"
+                        value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>"
+                    >
+
+                    <input
+                        type="email"
+                        name="email"
+                        class="div-field"
+                        placeholder="Email address"
+                        aria-label="Email address"
+                        autocomplete="email"
+                        required
+                    >
+
                     <div class="div-paragraph">
-                        <a href="../api/forgot.php" class="_97w4">forget password?</a>
-                       
+                        <a href="../api/forgot.php" class="_97w4">Forgot password?</a>
                     </div>
-                    <input type="password" name="password" required autocomplete="current-password" class="div-field" placeholder="*********">
-                    <button type="submit" class="btn div-success" name="submit">Log in</button>
+
+                    <input
+                        type="password"
+                        name="password"
+                        class="div-field"
+                        placeholder="Password"
+                        aria-label="Password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button type="submit" class="btn div-success" name="submit">
+                        Log in
+                    </button>
 
                     <div class="divider-text">
                         <span></span>
-                        <p>Or register with</p>
+                        <p>Or sign in with</p>
                         <span></span>
+                    </div>
+
+                    <div class="sign-google-apple">
+                        <div>
+                            <button type="button" class="btn div-succ" aria-label="Sign in with Google">
+                                <img src="../image/google.png" alt="" class="img-google">
+                                <span>Google</span>
+                            </button>
                         </div>
 
-                     <div class="sign-google-apple"> 
                         <div>
-                            <button type="submit" class="btn div-succ" name="submit">
-                            <img src="../image/google.png" alt="Google" class="img-google">
-                            <span>Google</span>
-                            </button> </div>
-                             <div>
-                            <button type="submit" class="btn div-succ" name="submit">
-                            <img src="../image/apple.png" alt="Apple" class="img-google">
-                            <span>Apple</span>
-                            </button> </div>
-                     </div>
+                            <button type="button" class="btn div-succ" aria-label="Sign in with Apple">
+                                <img src="../image/apple.png" alt="" class="img-google">
+                                <span>Apple</span>
+                            </button>
+                        </div>
+                    </div>
 
-                    <?php
-                    if (isset($_GET["erro"])) {
-                        if ($_GET["erro"] == 1) {
-                            echo '<p class="paragraph" style="color: red !important;">email ou senha incorretos, tente novamente!</p>';
-                        }
-                        if ($_GET["erro"] == 2) {
-                            echo '<p class="paragraph" style="color: red !important;">Troca de senha falhou, tente novamente!</p>';
-                        }
-                        if ($_GET["erro"] == 3) {
-                            echo '<p class="paragraph" style="color: green !important;">Email enviado com sucesso!</p>';
-                        }
-                    }
-
-                    ?>
-                    
+                    <?php if (isset($_GET['erro'])): ?>
+                        <?php if ($_GET['erro'] == 1): ?>
+                            <p class="paragraph" role="alert">Incorrect email or password. Please try again.</p>
+                        <?php elseif ($_GET['erro'] == 2): ?>
+                            <p class="paragraph" role="alert">Password update failed. Please try again.</p>
+                        <?php elseif ($_GET['erro'] == 3): ?>
+                            <p class="paragraph" role="status">Email sent successfully.</p>
+                        <?php endif; ?>
+                    <?php endif; ?>
                 </form>
             </div>
         </div>
     </div>
 </body>
-
 </html>
