@@ -36,6 +36,8 @@ if (
     || !is_string($password)
     || !is_string($passwordConfirmation)
     || $password === ''
+    || strlen($password) < 6
+    || strlen($password) > 12
     || $password !== $passwordConfirmation
     || !$acceptedTerms
 ) {
