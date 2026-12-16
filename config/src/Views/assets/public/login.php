@@ -1,3 +1,8 @@
+<?php
+require_once __DIR__ . '/../../../Services/csrf.php';
+startSecureSession();
+$csrfToken = getCsrfToken();
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,13 +27,14 @@
         Login
         </h2>
                 </div>
-                <form action="../../controller/login.php" method="POST">
-                    <input type="text" name="email" class="div-field" placeholder="email@email.com">
+                <form action="../../../Controllers/login.php" method="POST">
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, "UTF-8") ?>">
+                    <input type="email" name="email" required autocomplete="email" class="div-field" placeholder="email@email.com">
                     <div class="div-paragraph">
                         <a href="../api/forgot.php" class="_97w4">forget password?</a>
                        
                     </div>
-                    <input type="password" name="password" class="div-field" placeholder="*********">
+                    <input type="password" name="password" required autocomplete="current-password" class="div-field" placeholder="*********">
                     <button type="submit" class="btn div-success" name="submit">Log in</button>
 
                     <div class="divider-text">
