@@ -1,4 +1,4 @@
-# Login System
+# Secure Login
 
 A user authentication and management system built with native PHP, object-oriented programming, and MySQL.
 
@@ -128,7 +128,7 @@ This repository is a work in progress. This README distinguishes implemented cod
 
 ---
 
-# Sistema de Login
+# Sistema de Autenticação
 
 Sistema de autenticação e gerenciamento de usuários desenvolvido em PHP puro, com programação orientada a objetos e MySQL.
 
