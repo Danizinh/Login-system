@@ -1,0 +1,27 @@
+
+:root {
+  --bg-page: #181820;
+  --bg-card: #21202c;
+  --text-main: #f4f4f6;
+  --text-muted: #9ca3af;
+  --accent: #7c5dfa;
+  --a: none;
+  --display: flex;
+  --display-line: grid;
+  --align-items: center;
+  --justify-content: center;
+  --primary-background-color: #9ca3af;
+  --secondary-background-color: #4d0303;
+  --third-background-color: #fff;
+  --fourth-background-color: #000;
+  --width: 100%;
+  --height: 100%;
+  --cursor: pointer;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: "Bitter", serif;
+}
