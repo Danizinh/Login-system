@@ -25,6 +25,8 @@ class UsernameDAO
     /**
      * Retorna todos os usuários cadastrados.
      *
+     * Não seleciona o hash da senha, pois a listagem não precisa dele.
+     *
      * @return Username[]
      */
     public function listusernames(): array
@@ -35,7 +37,6 @@ class UsernameDAO
                 name,
                 last_name,
                 email,
-                pass,
                 role,
                 is_active,
                 email_verified,
@@ -60,6 +61,12 @@ class UsernameDAO
 
     public function updateUsername(Username $username): void
     {
+        $id = $username->getId();
+
+        if ($id === null || $id <= 0) {
+            throw new InvalidArgumentException('ID de usuário inválido para atualização.');
+        }
+
         $sql = '
             UPDATE users
             SET
@@ -73,13 +80,17 @@ class UsernameDAO
         $stmt->execute([
             ':name' => $username->getName(),
             ':last_name' => $username->getlastName(),
-            ':email' => $username->getEmail(),
-            ':id' => $username->getId(),
+            ':email' => $this->normalizeEmail($username->getEmail()),
+            ':id' => $id,
         ]);
     }
 
     public function deleteUsername(int $id): void
     {
+        if ($id <= 0) {
+            throw new InvalidArgumentException('ID de usuário inválido para exclusão.');
+        }
+
         $sql = 'DELETE FROM users WHERE id = :id';
 
         $stmt = $this->getPdo()->prepare($sql);
@@ -107,7 +118,7 @@ class UsernameDAO
         ';
 
         $stmt = $this->getPdo()->prepare($sql);
-        $stmt->execute([':email' => trim($email)]);
+        $stmt->execute([':email' => $this->normalizeEmail($email)]);
 
         $row = $stmt->fetch(PDO::FETCH_ASSOC);
 
@@ -120,6 +131,16 @@ class UsernameDAO
 
     public function create(Username $username, string $password): int
     {
+        $email = $this->normalizeEmail($username->getEmail());
+
+        if ($email === '' || filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+            throw new InvalidArgumentException('E-mail inválido para cadastro.');
+        }
+
+        if ($password === '') {
+            throw new InvalidArgumentException('A senha não pode ser vazia.');
+        }
+
         $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
         if ($passwordHash === false) {
@@ -135,18 +156,34 @@ class UsernameDAO
         $stmt->execute([
             ':name' => $username->getName(),
             ':last_name' => $username->getlastName(),
-            ':email' => $username->getEmail(),
+            ':email' => $email,
             ':pass' => $passwordHash,
         ]);
 
         $newId = (int) $this->getPdo()->lastInsertId();
+
+        if ($newId <= 0) {
+            throw new RuntimeException('Não foi possível recuperar o ID do usuário cadastrado.');
+        }
+
         $username->setId($newId);
 
         return $newId;
     }
 
     /**
+     * Normaliza o e-mail para manter o mesmo padrão nas consultas e gravações.
+     */
+    private function normalizeEmail(string $email): string
+    {
+        return strtolower(trim($email));
+    }
+
+    /**
      * Converte uma linha do banco em um objeto Username.
+     *
+     * Quando a consulta não seleciona o hash da senha (como na listagem),
+     * o Model recebe uma string vazia nesse campo.
      *
      * @param array<string, mixed> $row
      */
@@ -157,7 +194,7 @@ class UsernameDAO
             (string) $row['name'],
             (string) $row['last_name'],
             (string) $row['email'],
-            (string) $row['pass'],
+            isset($row['pass']) ? (string) $row['pass'] : '',
             (string) $row['role'],
             (string) $row['is_active'],
             isset($row['email_verified']) ? (string) $row['email_verified'] : null,
