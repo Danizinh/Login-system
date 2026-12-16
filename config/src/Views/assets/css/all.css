@@ -65,7 +65,7 @@ h3 {
 }
 
 input {
-  color: var(--fourth--background-color);
+  color: var(--fourth-background-color);
   font-weight: bold;
 }
 
@@ -121,7 +121,7 @@ button {
 .div-success:hover {
   background-color: #04aa6d;
   border-color: #04aa6d;
-  color: var(--theerd-background-color);
+  color: var(--third-background-color);
 }
 
 .div-paragraph a {
