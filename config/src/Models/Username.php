@@ -8,7 +8,7 @@ class Username
     private string $name;
     private string $lastName;
     private string $email;
-    private string $pass;
+    private ?string $pass;
     private string $role;
     private string $is_active;
     private ?string $email_verified;
@@ -21,7 +21,7 @@ class Username
         string $name,
         string $lastName,
         string $email,
-        string $pass,
+        ?string $pass,
         string $role,
         string $is_active,
         ?string $email_verified,
@@ -92,12 +92,12 @@ class Username
         $this->email_verified = $newEmailVerified !== null ? trim($newEmailVerified) : null;
     }
 
-    public function getPass(): string
+    public function getPass(): ?string
     {
         return $this->pass;
     }
 
-    public function setPass(string $newPass): void
+    public function setPass(?string $newPass): void
     {
         $this->pass = $newPass;
     }
