@@ -1,72 +1,127 @@
-# Authentication & User Management System (Vanilla PHP)
+# Login System
 
-A full-stack authentication and user management web application refactored from the ground up with clean architecture, security best practices, and modular front-end styling.
+Sistema de autenticação e gerenciamento de usuários desenvolvido em PHP puro, com orientação a objetos e MySQL.
 
-## Overview
+> **Status:** projeto em desenvolvimento. A camada de persistência e os modelos estão estruturados; o fluxo completo de autenticação e algumas proteções ainda precisam ser integrados.
 
-Originally built three years ago as an early prototype, this project underwent a complete architectural overhaul to eliminate technical debt and apply modern engineering standards without relying on external frameworks.
+## Objetivo
 
-### Key Highlights
-- **Layered Back-End Architecture:** Separated into **Models**, **DAOs (Data Access Objects)**, **Services**, and **Controllers** for clear separation of concerns and maintainability.
-- **Complete Auth Flow:** User registration, login, password recovery (*Forgot Password*), and Google OAuth integration.
-- **Input Validation & Security:** Server-side input filtering (`filter_input`), strict type checks, prepared statements, and client-side HTML5 custom validation (`setCustomValidity`).
-- **Modular Front-End:** Refactored CSS using centralized design tokens (`variables.css`), Flexbox/Grid layouts, and responsive styling.
+Este projeto está sendo desenvolvido para praticar e consolidar conceitos de desenvolvimento back-end, incluindo:
 
-## Tech Stack
+- PHP orientado a objetos;
+- separação entre Models, DAOs e Services;
+- persistência de dados com PDO e MySQL;
+- autenticação por senha com hash;
+- gerenciamento de usuários;
+- fundamentos de segurança de aplicações web.
 
-- **Back-End:** PHP (Vanilla / OOP)
-- **Database:** MySQL / MariaDB
-- **Front-End:** HTML5, CSS3 (Custom Properties, Flexbox, CSS Grid), Vanilla JavaScript
-- **Authentication:** Standard Session Auth + Google OAuth 2.0
+## Tecnologias
 
-## Project Structure
+- **Back-end:** PHP 8+ (sem framework)
+- **Banco de dados:** MySQL ou MariaDB
+- **Acesso ao banco:** PDO
+- **Front-end:** HTML, CSS e JavaScript
+
+## Estrutura atual
 
 ```text
-├── config/          # Database connection & environment configuration
-├── controllers/     # Request handling & routing logic
-├── dao/             # Database queries & persistence layer
-├── models/          # Data entities & domain structures
-├── services/        # Business logic & external integrations (e.g., Google Auth)
+config/
 ├── public/
-│   ├── css/
-│   │   ├── variables.css   # Global CSS custom properties (colors, spacing, layout)
-│   │   └── style.css       # Component & page styles
-│   ├── js/                 # Form validation & UI interactivity
-│   └── image/              # Static assets
-└── views/           # Login, registration, and password recovery templates
+│   └── index.php
+└── src/
+    ├── DAO/
+    │   └── Username.php
+    ├── Models/
+    │   ├── Username.php
+    │   ├── audit_logs.php
+    │   └── users_sessions.php
+    ├── Services/
+    │   ├── connection.php
+    │   └── database.sql
+    └── Views/
+        └── assets/
+            ├── css/
+            │   ├── all.css
+            │   └── variabls.css
+            ├── image/
+            ├── js/
+            │   └── pass.js
+            └── public/
+                ├── forget.php
+                ├── login.php
+                └── registre.php
 ```
 
-## Getting Started
+A estrutura acima representa os arquivos presentes no repositório atualmente. Os processadores/controllers de cadastro e login, o roteamento e a integração completa das telas ainda precisam ser adicionados ou conectados.
 
-### Prerequisites
-- PHP 8.0+
-- MySQL or MariaDB
-- Local server environment (e.g., XAMPP, Laragon, or PHP built-in server)
+## Camada de dados
 
-### Installation
+O DAO `UsernameDAO` contém operações para trabalhar com usuários:
 
-1. **Clone the repository:**
-   ```bash
-   git clone [https://github.com/your-username/your-repo-name.git](https://github.com/your-username/your-repo-name.git)
-   cd your-repo-name
-   ```
+- `findByEmail()`: localizar um usuário pelo e-mail;
+- `create()`: cadastrar um usuário e gerar o hash da senha;
+- `updateUsername()`: atualizar dados básicos do usuário;
+- `deleteUsername()`: excluir um usuário;
+- `listusernames()`: listar usuários sem carregar os hashes de senha;
+- `updateLastLogin()`: registrar a data e hora do último login.
 
-2. **Set up the database:**
-   - Create a new database in MySQL.
-   - Import the provided SQL schema file (e.g., `database/schema.sql`).
+As consultas ao banco utilizam prepared statements do PDO.
 
-3. **Configure credentials:**
-   - Copy or update the database and Google OAuth credentials in your configuration file.
+O Model `Username` representa os dados do usuário. O campo de senha aceita `null` quando a consulta não precisa carregar o hash, como acontece na listagem.
 
-4. **Run the application:**
-   - Start your local server and open the project in your browser.
+## Banco de dados
 
-## What I Learned & Improved
+O esquema SQL está em `config/src/Services/database.sql`.
 
-- Replaced legacy layout workarounds (`float`, arbitrary margins) with predictable **CSS Grid** and **Flexbox** structures.
-- Centralized UI tokens in `variables.css` to maintain visual consistency across multiple views.
-- Enforced strict input sanitization and validation on both client and server sides.
+Ele define:
 
-## Status
+- `users`: dados e estado das contas;
+- `users_sessions`: estrutura preparada para registrar sessões;
+- `audit_logs`: estrutura preparada para registrar eventos de auditoria.
 
-Currently **paused** after completing the core refactoring of the registration, login, and DAO layer. Future work may include wiring up auxiliary tables (`users_sessions`, `audit_logs`), externalizing environment credentials, and expanding authenticated features.
+A existência dessas tabelas não significa que o gerenciamento de sessões persistidas ou a auditoria já estejam integrados ao fluxo da aplicação.
+
+Para preparar o banco localmente, execute o arquivo SQL em uma instância MySQL ou MariaDB de desenvolvimento.
+
+## Configuração local
+
+1. Instale PHP 8 ou superior e MySQL/MariaDB.
+2. Clone este repositório.
+3. Execute o script `config/src/Services/database.sql` no banco local.
+4. Configure a conexão em `config/src/Services/connection.php` para o seu ambiente local.
+5. Sirva a aplicação por um servidor PHP ou ambiente local compatível.
+
+**Atenção:** a conexão atual ainda contém credenciais definidas diretamente no código. Isso será substituído por configuração via ambiente, e a aplicação deverá usar um usuário de banco próprio com permissões mínimas, em vez da conta administrativa `root`. Não reutilize credenciais reais em commits ou ambientes compartilhados.
+
+## Segurança: estado atual e próximos passos
+
+Já existem algumas bases importantes:
+
+- armazenamento de senha com `password_hash()` no método de criação;
+- consultas parametrizadas com PDO;
+- e-mail normalizado antes de consultas e gravações;
+- índice único para e-mail no banco;
+- validações básicas de identificador em operações do DAO.
+
+Ainda precisam ser implementados, integrados ou verificados:
+
+- fluxo completo de cadastro e autenticação;
+- verificação de conta ativa durante o login;
+- chamada de `updateLastLogin()` após autenticação bem-sucedida;
+- proteção CSRF nos formulários que alteram dados;
+- configuração segura de cookies e sessões;
+- credenciais externas ao código e usuário MySQL com privilégios mínimos;
+- tratamento consistente de erros e respostas aos formulários;
+- testes automatizados e testes de integração com o banco.
+
+## Próximas etapas
+
+1. Finalizar e testar a configuração segura do banco.
+2. Implementar e integrar o fluxo de cadastro e login.
+3. Reforçar a segurança de sessões e formulários.
+4. Revisar e aprimorar as telas de login, cadastro e recuperação de senha.
+5. Atualizar a documentação conforme as funcionalidades forem concluídas.
+
+## Observação
+
+Este repositório é um projeto em evolução. A documentação procura distinguir o que já está presente no código do que ainda está planejado, evitando apresentar funcionalidades futuras como se já estivessem prontas.
