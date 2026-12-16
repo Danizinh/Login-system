@@ -183,7 +183,7 @@ class UsernameDAO
      * Converte uma linha do banco em um objeto Username.
      *
      * Quando a consulta não seleciona o hash da senha (como na listagem),
-     * o Model recebe uma string vazia nesse campo.
+     * o Model recebe null nesse campo.
      *
      * @param array<string, mixed> $row
      */
@@ -194,7 +194,7 @@ class UsernameDAO
             (string) $row['name'],
             (string) $row['last_name'],
             (string) $row['email'],
-            isset($row['pass']) ? (string) $row['pass'] : '',
+            isset($row['pass']) ? (string) $row['pass'] : null,
             (string) $row['role'],
             (string) $row['is_active'],
             isset($row['email_verified']) ? (string) $row['email_verified'] : null,
