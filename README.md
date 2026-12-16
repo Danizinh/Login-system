@@ -2,11 +2,11 @@
 
 A user authentication and management system built with native PHP, object-oriented programming, and MySQL.
 
-> **Project status:** In development. The data-access layer and models are structured, but the complete authentication flow and several security controls still need to be implemented and integrated.
+> **Project status:** In development. This is an existing project being progressively reviewed, refactored, and modernized. The current priority is back-end quality and application security; visual redesign and user-interface polish are secondary and are not the focus of this phase.
 
 ## Overview
 
-This project is being developed to practice and strengthen back-end development concepts, including:
+This project started as an existing login application and is now being used as a practical modernization and refactoring exercise. The goal is to preserve and improve the original work while applying current back-end engineering and web-security practices. The main focus is application behavior, maintainability, secure data handling, and authentication—not visual presentation or user-interface redesign. The front-end will receive only the structural and functional adjustments needed for the application to work correctly.\n\nThe project is also used to study and strengthen back-end development concepts, including:
 
 - Object-oriented PHP;
 - separation of Models, DAOs, and Services;
@@ -52,7 +52,7 @@ config/
                 └── registre.php
 ```
 
-This tree reflects the files currently present in the repository. The registration and login controllers/processors, routing, and complete integration of the views still need to be added or connected.
+This tree reflects the current repository structure. Login and registration controllers and a CSRF helper have been added. Their end-to-end behavior still needs to be exercised in a local PHP/MySQL environment, and routing and post-login destination behavior need further verification.
 
 ## Data access layer
 
@@ -132,11 +132,11 @@ This repository is a work in progress. This README distinguishes implemented cod
 
 Sistema de autenticação e gerenciamento de usuários desenvolvido em PHP puro, com programação orientada a objetos e MySQL.
 
-> **Status do projeto:** Em desenvolvimento. A camada de acesso a dados e os Models estão estruturados, mas o fluxo completo de autenticação e algumas proteções de segurança ainda precisam ser implementados e integrados.
+> **Status do projeto:** Em desenvolvimento. Este é um projeto existente que está passando por revisão, refatoração e modernização progressivas. A prioridade atual é a qualidade do back-end e a segurança da aplicação; reformulação visual e melhorias estéticas da interface são secundárias e não fazem parte do foco desta etapa.
 
 ## Visão geral
 
-Este projeto está sendo desenvolvido para praticar e consolidar conceitos de desenvolvimento back-end, incluindo:
+Este projeto começou como uma aplicação de login já existente e agora está sendo utilizado como exercício prático de modernização e refatoração. O objetivo é preservar e aprimorar o trabalho original, aplicando práticas atuais de engenharia back-end e segurança web. O foco principal está no comportamento da aplicação, na manutenibilidade, no tratamento seguro dos dados e na autenticação — não na apresentação visual ou na reformulação da interface. O front-end receberá apenas os ajustes estruturais e funcionais necessários para o funcionamento correto da aplicação.\n\nO projeto também é utilizado para praticar e consolidar conceitos de desenvolvimento back-end, incluindo:
 
 - PHP orientado a objetos;
 - separação entre Models, DAOs e Services;
@@ -182,7 +182,7 @@ config/
                 └── registre.php
 ```
 
-Essa árvore representa os arquivos que estão atualmente no repositório. Os controllers/processadores de cadastro e login, o roteamento e a integração completa das views ainda precisam ser adicionados ou conectados.
+Essa árvore representa a estrutura atual do repositório. Os controllers de login e cadastro e um helper de proteção CSRF já foram adicionados. O comportamento completo ainda precisa ser executado e testado em um ambiente local com PHP/MySQL, e o roteamento e o destino após o login precisam de verificação adicional.
 
 ## Camada de acesso a dados
 
