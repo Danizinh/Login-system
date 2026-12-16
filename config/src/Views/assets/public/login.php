@@ -45,7 +45,7 @@ $csrfToken = getCsrfToken();
                     >
 
                     <div class="div-paragraph">
-                        <a href="../api/forgot.php" class="_97w4">Forgot password?</a>
+                        <a href="../api/forgot.php" >Forgot password?</a>
                     </div>
 
                     <input
@@ -86,7 +86,7 @@ $csrfToken = getCsrfToken();
 
                     <?php if (isset($_GET['erro'])): ?>
                         <?php if ($_GET['erro'] == 1): ?>
-                            <p class="paragraph" role="alert">Incorrect email or password. Please try again.</p>
+                            <p  role="alert">Incorrect email or password. Please try again.</p>
                         <?php elseif ($_GET['erro'] == 2): ?>
                             <p class="paragraph" role="alert">Password update failed. Please try again.</p>
                         <?php elseif ($_GET['erro'] == 3): ?>
