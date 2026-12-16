@@ -66,3 +66,7 @@ Originally built three years ago as an early prototype, this project underwent a
 - Replaced legacy layout workarounds (`float`, arbitrary margins) with predictable **CSS Grid** and **Flexbox** structures.
 - Centralized UI tokens in `variables.css` to maintain visual consistency across multiple views.
 - Enforced strict input sanitization and validation on both client and server sides.
+
+## Status
+
+Currently **paused** after completing the core refactoring of the registration, login, and DAO layer. Future work may include wiring up auxiliary tables (`users_sessions`, `audit_logs`), externalizing environment credentials, and expanding authenticated features.
