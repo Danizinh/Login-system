@@ -1,6 +1,7 @@
 <?php
 
 declare(strict_types=1);
+
 require_once __DIR__ . '/../Models/Username.php';
 
 class UsernameDAO
@@ -20,65 +21,92 @@ class UsernameDAO
 
         return $this->pdo;
     }
+
     /**
+     * Retorna todos os usuários cadastrados.
+     *
      * @return Username[]
      */
     public function listusernames(): array
     {
-        $pdo = $this->getPdo();
+        $sql = '
+            SELECT
+                id,
+                name,
+                last_name,
+                email,
+                pass,
+                role,
+                is_active,
+                email_verified,
+                last_login,
+                created_at,
+                updated_at
+            FROM users
+            ORDER BY id ASC
+        ';
 
-        $sql = 'SELECT id, name, last_name, email, pass FROM users ORDER BY id ASC';
-        $stmt = $pdo->prepare($sql);
+        $stmt = $this->getPdo()->prepare($sql);
         $stmt->execute();
 
-        $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
         $usernames = [];
 
-        foreach ($rows as $row) {
-            $usernames[] = new Username(
-                isset($row['id']) ? (int) $row['id'] : null,
-                (string) $row['name'],
-                (string) $row['last_name'],
-                (string) $row['email'],
-                (string) $row['pass'],
-                (string) $row['role'],
-                (string) $row['is_active'],
-                isset($row['email_verified']) ? (string) $row['email_verified'] : null,
-                isset($row['last_login']) ? (string) $row['last_login'] : null,
-                (string) $row['created_at'],
-                (string) $row['updated_at'],
-            );
+        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            $usernames[] = $this->hydrateUsername($row);
         }
 
         return $usernames;
     }
-    public function updateUsername(Username $username):void
+
+    public function updateUsername(Username $username): void
     {
-        $pdo = $this->getPdo();
-        $sql = 'UPDATE users SET name = :name, last_name = :last_name, email = :email WHERE id = :id';
-        $stmt = $pdo->prepare($sql);
+        $sql = '
+            UPDATE users
+            SET
+                name = :name,
+                last_name = :last_name,
+                email = :email
+            WHERE id = :id
+        ';
+
+        $stmt = $this->getPdo()->prepare($sql);
         $stmt->execute([
-            'name'=> $username->getName(),
-            'last_name'=> $username->getlastName(),
-            'email'=> $username->getEmail(),
-            'id'=> $username->getId(),
+            ':name' => $username->getName(),
+            ':last_name' => $username->getlastName(),
+            ':email' => $username->getEmail(),
+            ':id' => $username->getId(),
         ]);
     }
-        public function deleteUsername(int $id):void
-        {
-            $pdo = $this->getPdo(); 
-            $sql= "DELETE FROM users WHERE id=:id"; 
-            $stmt = $pdo->prepare($sql);
-            $stmt->execute([
-                'id' => $id
-            ]);
-        }
-        public function findByEmail(string $email): ?Username
-    {
-        $pdo = $this->getPdo();
 
-        $sql = 'SELECT id, name, last_name, email, pass FROM users WHERE email = :email LIMIT 1';
-        $stmt = $pdo->prepare($sql);
+    public function deleteUsername(int $id): void
+    {
+        $sql = 'DELETE FROM users WHERE id = :id';
+
+        $stmt = $this->getPdo()->prepare($sql);
+        $stmt->execute([':id' => $id]);
+    }
+
+    public function findByEmail(string $email): ?Username
+    {
+        $sql = '
+            SELECT
+                id,
+                name,
+                last_name,
+                email,
+                pass,
+                role,
+                is_active,
+                email_verified,
+                last_login,
+                created_at,
+                updated_at
+            FROM users
+            WHERE email = :email
+            LIMIT 1
+        ';
+
+        $stmt = $this->getPdo()->prepare($sql);
         $stmt->execute([':email' => trim($email)]);
 
         $row = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -87,8 +115,45 @@ class UsernameDAO
             return null;
         }
 
+        return $this->hydrateUsername($row);
+    }
+
+    public function create(Username $username, string $password): int
+    {
+        $passwordHash = password_hash($password, PASSWORD_DEFAULT);
+
+        if ($passwordHash === false) {
+            throw new RuntimeException('Não foi possível proteger a senha.');
+        }
+
+        $sql = '
+            INSERT INTO users (name, last_name, email, pass)
+            VALUES (:name, :last_name, :email, :pass)
+        ';
+
+        $stmt = $this->getPdo()->prepare($sql);
+        $stmt->execute([
+            ':name' => $username->getName(),
+            ':last_name' => $username->getlastName(),
+            ':email' => $username->getEmail(),
+            ':pass' => $passwordHash,
+        ]);
+
+        $newId = (int) $this->getPdo()->lastInsertId();
+        $username->setId($newId);
+
+        return $newId;
+    }
+
+    /**
+     * Converte uma linha do banco em um objeto Username.
+     *
+     * @param array<string, mixed> $row
+     */
+    private function hydrateUsername(array $row): Username
+    {
         return new Username(
-            isset($row['id']) ? (int) $row['id'] : null,
+            (int) $row['id'],
             (string) $row['name'],
             (string) $row['last_name'],
             (string) $row['email'],
@@ -101,24 +166,4 @@ class UsernameDAO
             (string) $row['updated_at']
         );
     }
-
-    public function create(Username $username, string $password): int
-    {
-        $pdo = $this->getPdo();
-
-        $sql = 'INSERT INTO users (name, last_name, email, pass) VALUES (:name, :last_name, :email, :pass)';
-        $stmt = $pdo->prepare($sql);
-        $stmt->execute([
-            ':name' => $username->getName(),
-            ':last_name' => $username->getlastName(),
-            ':email' => $username->getEmail(),
-            ':pass' => $password,
-        ]);
-
-        $newId = (int) $pdo->lastInsertId();
-        $username->setId($newId);
-
-        return $newId;
-    }
 }
-
