@@ -1,28 +1,28 @@
 # Login System
 
-Sistema de autenticação e gerenciamento de usuários desenvolvido em PHP puro, com orientação a objetos e MySQL.
+A user authentication and management system built with native PHP, object-oriented programming, and MySQL.
 
-> **Status:** projeto em desenvolvimento. A camada de persistência e os modelos estão estruturados; o fluxo completo de autenticação e algumas proteções ainda precisam ser integrados.
+> **Project status:** In development. The data-access layer and models are structured, but the complete authentication flow and several security controls still need to be implemented and integrated.
 
-## Objetivo
+## Overview
 
-Este projeto está sendo desenvolvido para praticar e consolidar conceitos de desenvolvimento back-end, incluindo:
+This project is being developed to practice and strengthen back-end development concepts, including:
 
-- PHP orientado a objetos;
-- separação entre Models, DAOs e Services;
-- persistência de dados com PDO e MySQL;
-- autenticação por senha com hash;
-- gerenciamento de usuários;
-- fundamentos de segurança de aplicações web.
+- Object-oriented PHP;
+- separation of Models, DAOs, and Services;
+- database access with PDO and MySQL;
+- password hashing and verification;
+- user management;
+- web application security fundamentals.
 
-## Tecnologias
+## Technologies
 
-- **Back-end:** PHP 8+ (sem framework)
-- **Banco de dados:** MySQL ou MariaDB
-- **Acesso ao banco:** PDO
-- **Front-end:** HTML, CSS e JavaScript
+- **Back-end:** PHP 8+ (no framework)
+- **Database:** MySQL or MariaDB
+- **Database access:** PDO
+- **Front-end:** HTML, CSS, and JavaScript
 
-## Estrutura atual
+## Current project structure
 
 ```text
 config/
@@ -52,76 +52,206 @@ config/
                 └── registre.php
 ```
 
-A estrutura acima representa os arquivos presentes no repositório atualmente. Os processadores/controllers de cadastro e login, o roteamento e a integração completa das telas ainda precisam ser adicionados ou conectados.
+This tree reflects the files currently present in the repository. The registration and login controllers/processors, routing, and complete integration of the views still need to be added or connected.
 
-## Camada de dados
+## Data access layer
 
-O DAO `UsernameDAO` contém operações para trabalhar com usuários:
+The `UsernameDAO` provides operations for working with users:
 
-- `findByEmail()`: localizar um usuário pelo e-mail;
-- `create()`: cadastrar um usuário e gerar o hash da senha;
-- `updateUsername()`: atualizar dados básicos do usuário;
-- `deleteUsername()`: excluir um usuário;
-- `listusernames()`: listar usuários sem carregar os hashes de senha;
-- `updateLastLogin()`: registrar a data e hora do último login.
+- `findByEmail()`: finds a user by email address;
+- `create()`: creates a user and hashes the password;
+- `updateUsername()`: updates basic user information;
+- `deleteUsername()`: deletes a user;
+- `listusernames()`: lists users without retrieving password hashes;
+- `updateLastLogin()`: records the date and time of the last login.
+
+Database queries use PDO prepared statements.
+
+The `Username` model represents user data. Its password field can be `null` when a query does not need to retrieve the password hash, such as when listing users.
+
+## Database
+
+The database schema is located at `config/src/Services/database.sql`.
+
+It defines the following tables:
+
+- `users`: user information and account status;
+- `users_sessions`: a structure prepared for storing session records;
+- `audit_logs`: a structure prepared for recording audit events.
+
+The presence of these tables does not mean that persistent session management or audit logging has already been integrated into the application flow.
+
+To prepare a local database, run the SQL script in a local MySQL or MariaDB instance.
+
+## Local setup
+
+1. Install PHP 8 or later and MySQL/MariaDB.
+2. Clone this repository.
+3. Run `config/src/Services/database.sql` against your local database.
+4. Configure the database connection in `config/src/Services/connection.php` for your local environment.
+5. Serve the application using PHP's development server or another compatible local environment.
+
+**Security note:** the current database connection file still contains credentials directly in the source code. This is a known issue to be addressed by moving configuration to environment variables and creating a dedicated database account with only the permissions the application needs. The application should not use the MySQL administrative `root` account. Never commit real passwords or credentials to the repository.
+
+## Security: current status and next steps
+
+The project already includes some important foundations:
+
+- password hashing with `password_hash()` in the user creation method;
+- parameterized database queries using PDO;
+- email normalization before queries and writes;
+- a unique database constraint for email addresses;
+- basic identifier validation in DAO operations.
+
+The following items still need to be implemented, integrated, or verified:
+
+- complete registration and authentication flows;
+- checking whether an account is active during login;
+- calling `updateLastLogin()` after successful authentication;
+- CSRF protection for forms that change data;
+- secure session and cookie configuration;
+- moving credentials out of source code and using a least-privilege MySQL account;
+- consistent error handling and form responses;
+- automated tests and database integration tests.
+
+## Roadmap
+
+1. Finish and test secure database configuration.
+2. Implement and integrate registration and login.
+3. Strengthen session and form security.
+4. Review and improve the login, registration, and password recovery pages.
+5. Keep the documentation aligned with the features as they are completed.
+
+## Project note
+
+This repository is a work in progress. This README distinguishes implemented code from planned work so that unfinished features are not presented as completed functionality.
+
+---
+
+# Sistema de Login
+
+Sistema de autenticação e gerenciamento de usuários desenvolvido em PHP puro, com programação orientada a objetos e MySQL.
+
+> **Status do projeto:** Em desenvolvimento. A camada de acesso a dados e os Models estão estruturados, mas o fluxo completo de autenticação e algumas proteções de segurança ainda precisam ser implementados e integrados.
+
+## Visão geral
+
+Este projeto está sendo desenvolvido para praticar e consolidar conceitos de desenvolvimento back-end, incluindo:
+
+- PHP orientado a objetos;
+- separação entre Models, DAOs e Services;
+- acesso ao banco de dados com PDO e MySQL;
+- hash e verificação de senhas;
+- gerenciamento de usuários;
+- fundamentos de segurança em aplicações web.
+
+## Tecnologias
+
+- **Back-end:** PHP 8+ (sem framework)
+- **Banco de dados:** MySQL ou MariaDB
+- **Acesso ao banco:** PDO
+- **Front-end:** HTML, CSS e JavaScript
+
+## Estrutura atual do projeto
+
+```text
+config/
+├── public/
+│   └── index.php
+└── src/
+    ├── DAO/
+    │   └── Username.php
+    ├── Models/
+    │   ├── Username.php
+    │   ├── audit_logs.php
+    │   └── users_sessions.php
+    ├── Services/
+    │   ├── connection.php
+    │   └── database.sql
+    └── Views/
+        └── assets/
+            ├── css/
+            │   ├── all.css
+            │   └── variabls.css
+            ├── image/
+            ├── js/
+            │   └── pass.js
+            └── public/
+                ├── forget.php
+                ├── login.php
+                └── registre.php
+```
+
+Essa árvore representa os arquivos que estão atualmente no repositório. Os controllers/processadores de cadastro e login, o roteamento e a integração completa das views ainda precisam ser adicionados ou conectados.
+
+## Camada de acesso a dados
+
+O `UsernameDAO` disponibiliza operações para trabalhar com usuários:
+
+- `findByEmail()`: busca um usuário pelo endereço de e-mail;
+- `create()`: cadastra um usuário e gera o hash da senha;
+- `updateUsername()`: atualiza informações básicas do usuário;
+- `deleteUsername()`: exclui um usuário;
+- `listusernames()`: lista usuários sem recuperar os hashes das senhas;
+- `updateLastLogin()`: registra a data e a hora do último login.
 
 As consultas ao banco utilizam prepared statements do PDO.
 
-O Model `Username` representa os dados do usuário. O campo de senha aceita `null` quando a consulta não precisa carregar o hash, como acontece na listagem.
+O Model `Username` representa os dados do usuário. Seu campo de senha pode ser `null` quando a consulta não precisa recuperar o hash, como acontece na listagem de usuários.
 
 ## Banco de dados
 
-O esquema SQL está em `config/src/Services/database.sql`.
+O esquema do banco está localizado em `config/src/Services/database.sql`.
 
-Ele define:
+Ele define as seguintes tabelas:
 
-- `users`: dados e estado das contas;
-- `users_sessions`: estrutura preparada para registrar sessões;
+- `users`: informações dos usuários e estado das contas;
+- `users_sessions`: estrutura preparada para armazenar registros de sessões;
 - `audit_logs`: estrutura preparada para registrar eventos de auditoria.
 
-A existência dessas tabelas não significa que o gerenciamento de sessões persistidas ou a auditoria já estejam integrados ao fluxo da aplicação.
+A existência dessas tabelas não significa que o gerenciamento persistente de sessões ou os registros de auditoria já estejam integrados ao fluxo da aplicação.
 
-Para preparar o banco localmente, execute o arquivo SQL em uma instância MySQL ou MariaDB de desenvolvimento.
+Para preparar o banco localmente, execute o script SQL em uma instância local do MySQL ou MariaDB.
 
 ## Configuração local
 
 1. Instale PHP 8 ou superior e MySQL/MariaDB.
 2. Clone este repositório.
-3. Execute o script `config/src/Services/database.sql` no banco local.
-4. Configure a conexão em `config/src/Services/connection.php` para o seu ambiente local.
-5. Sirva a aplicação por um servidor PHP ou ambiente local compatível.
+3. Execute `config/src/Services/database.sql` no banco de dados local.
+4. Configure a conexão com o banco em `config/src/Services/connection.php` para o seu ambiente local.
+5. Execute a aplicação usando o servidor de desenvolvimento do PHP ou outro ambiente local compatível.
 
-**Atenção:** a conexão atual ainda contém credenciais definidas diretamente no código. Isso será substituído por configuração via ambiente, e a aplicação deverá usar um usuário de banco próprio com permissões mínimas, em vez da conta administrativa `root`. Não reutilize credenciais reais em commits ou ambientes compartilhados.
+**Aviso de segurança:** o arquivo de conexão atual ainda contém credenciais diretamente no código-fonte. Esse é um ponto conhecido que será corrigido movendo as configurações para variáveis de ambiente e criando um usuário exclusivo para a aplicação, com apenas as permissões necessárias. A aplicação não deve utilizar a conta administrativa `root` do MySQL. Nunca envie senhas ou credenciais reais para o repositório.
 
 ## Segurança: estado atual e próximos passos
 
-Já existem algumas bases importantes:
+O projeto já possui algumas bases importantes:
 
-- armazenamento de senha com `password_hash()` no método de criação;
-- consultas parametrizadas com PDO;
-- e-mail normalizado antes de consultas e gravações;
-- índice único para e-mail no banco;
-- validações básicas de identificador em operações do DAO.
+- hash de senhas com `password_hash()` no método de criação de usuários;
+- consultas parametrizadas utilizando PDO;
+- normalização de e-mails antes de consultas e gravações;
+- restrição de unicidade para endereços de e-mail no banco;
+- validações básicas de identificadores nas operações do DAO.
 
-Ainda precisam ser implementados, integrados ou verificados:
+Os seguintes pontos ainda precisam ser implementados, integrados ou verificados:
 
-- fluxo completo de cadastro e autenticação;
+- fluxos completos de cadastro e autenticação;
 - verificação de conta ativa durante o login;
-- chamada de `updateLastLogin()` após autenticação bem-sucedida;
+- chamada de `updateLastLogin()` após uma autenticação bem-sucedida;
 - proteção CSRF nos formulários que alteram dados;
-- configuração segura de cookies e sessões;
-- credenciais externas ao código e usuário MySQL com privilégios mínimos;
-- tratamento consistente de erros e respostas aos formulários;
+- configuração segura de sessões e cookies;
+- remoção das credenciais do código-fonte e uso de uma conta MySQL com privilégios mínimos;
+- tratamento consistente de erros e respostas dos formulários;
 - testes automatizados e testes de integração com o banco.
 
 ## Próximas etapas
 
-1. Finalizar e testar a configuração segura do banco.
-2. Implementar e integrar o fluxo de cadastro e login.
-3. Reforçar a segurança de sessões e formulários.
-4. Revisar e aprimorar as telas de login, cadastro e recuperação de senha.
-5. Atualizar a documentação conforme as funcionalidades forem concluídas.
+1. Finalizar e testar a configuração segura do banco de dados.
+2. Implementar e integrar os fluxos de cadastro e login.
+3. Reforçar a segurança das sessões e dos formulários.
+4. Revisar e aprimorar as páginas de login, cadastro e recuperação de senha.
+5. Manter a documentação atualizada conforme as funcionalidades forem concluídas.
 
-## Observação
+## Observação sobre o projeto
 
-Este repositório é um projeto em evolução. A documentação procura distinguir o que já está presente no código do que ainda está planejado, evitando apresentar funcionalidades futuras como se já estivessem prontas.
+Este repositório está em desenvolvimento. Este README diferencia o código já implementado do trabalho planejado, para que funcionalidades ainda não concluídas não sejam apresentadas como prontas.
