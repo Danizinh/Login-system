@@ -36,46 +36,34 @@ Originally built three years ago as an early prototype, this project underwent a
 └── views/           # Login, registration, and password recovery templates
 
 
-Getting Started
-Prerequisites
-PHP 8.0+
 
-MySQL or MariaDB
+## Getting Started
 
-Local server environment (e.g., XAMPP, Laragon, or PHP built-in server)
+### Prerequisites
+- PHP 8.0+
+- MySQL or MariaDB
+- Local server environment (e.g., XAMPP, Laragon, or PHP built-in server)
 
+### Installation
 
-Installation
-1. Clone the repository:
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/your-username/your-repo-name.git](https://github.com/your-username/your-repo-name.git)
+   cd your-repo-name
+   ```
 
-git clone [https://github.com/your-username/your-repo-name.git](https://github.com/your-username/your-repo-name.git)
-cd your-repo-name
+2. **Set up the database:**
+   - Create a new database in MySQL.
+   - Import the provided SQL schema file (e.g., `database/schema.sql`).
 
+3. **Configure credentials:**
+   - Copy or update the database and Google OAuth credentials in your configuration file.
 
-Set up the database:
+4. **Run the application:**
+   - Start your local server and open the project in your browser.
 
-2. Create a new database in MySQL.
+## What I Learned & Improved
 
-Import the provided SQL schema file (e.g., database/schema.sql).
-
-
-3. Configure credentials:
-
-Copy or update the database and Google OAuth credentials in your configuration file.
-
-
-
-4. Run the application:
-
-Start your local server and open the project in your browser.
-
-
-
-What I Learned & Improved
-
-Replaced legacy layout workarounds (float, arbitrary margins) with predictable CSS Grid and Flexbox structures.
-
-Centralized UI tokens in variables.css to maintain visual consistency across multiple views.
-
-Enforced strict input sanitization and validation on both client and server sides.
-
+- Replaced legacy layout workarounds (`float`, arbitrary margins) with predictable **CSS Grid** and **Flexbox** structures.
+- Centralized UI tokens in `variables.css` to maintain visual consistency across multiple views.
+- Enforced strict input sanitization and validation on both client and server sides.
