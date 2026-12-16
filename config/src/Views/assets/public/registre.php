@@ -1,3 +1,8 @@
+<?php
+require_once __DIR__ . '/../../../Services/csrf.php';
+startSecureSession();
+$csrfToken = getCsrfToken();
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -26,7 +31,8 @@
                 <h3>Already have an account? <a href="../public/login.php">Sign in</a></h3>
                 </div>
                 
-                <form action="../../controller/cadastro.php" method="POST">
+                <form action="../../../Controllers/register.php" method="POST">
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, "UTF-8") ?>">
                     
                 <div class="field-name-last">
                 <div class="field-name">
@@ -46,14 +52,14 @@
                     </div>
                     <div class="all-input">
                         <label></label>
-                        <input type="password" id="password" minlength="6" maxlength="12"
+                        <input type="password" name="password" id="password" required autocomplete="new-password" minlength="6" maxlength="12"
                             onKeyUp="forcedVerification();" class="div-field" placeholder="Enter your password" />
                         <span id="password-status"></span>
                     </div>
 
                     <div class="all-input">
                         <label for=""></label for="">
-                        <input type="password" name="password" id="confirmation" class="div-field"
+                        <input type="password" name="password_confirmation" id="confirmation" required autocomplete="new-password" class="div-field"
                             placeholder="Confirm your password" required>
                     </div>                    
                     <div class="terms-box">
@@ -97,7 +103,6 @@
             </div>
         </div>
     </div>
-    <script src="../../view/assets/js/password.js" defer></script>
 </body>
 
 </html>
