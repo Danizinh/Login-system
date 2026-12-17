@@ -86,7 +86,6 @@ $csrfToken = getCsrfToken();
                             minlength="6"
                             maxlength="12"
                             aria-label="Password"
-                            onkeyup="forcedVerification();"
                             required
                         >
                         <span id="password-status"></span>
